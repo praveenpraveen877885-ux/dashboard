@@ -66,9 +66,30 @@ function showToast(msg) {
   el._timer = setTimeout(() => { el.hidden = true; }, 2400);
 }
 
+let staticMode = false;
+const STORAGE_KEY = "taskpulse_store_v1";
+
+function saveLocalStore() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+}
+
 async function loadData() {
-  const res = await fetch("/api/data");
-  store = await res.json();
+  try {
+    const res = await fetch("/api/data");
+    if (!res.ok) throw new Error("No API");
+    store = await res.json();
+    staticMode = false;
+  } catch {
+    staticMode = true;
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      store = JSON.parse(saved);
+    } else {
+      const res = await fetch("data.json");
+      store = await res.json();
+      saveLocalStore();
+    }
+  }
   populateDropdowns();
   renderAll();
 }
@@ -369,6 +390,26 @@ function closeTaskModal() {
 }
 
 async function saveTask(taskObj) {
+  if (staticMode) {
+    const idx = store.tasks.findIndex(t => t.id === taskObj.id);
+    if (idx >= 0) {
+      store.tasks[idx] = taskObj;
+    } else {
+      if (!taskObj.id) {
+        const maxNum = store.tasks.reduce((m, t) => {
+          const match = String(t.id).match(/TSK-(\d+)/);
+          return match ? Math.max(m, Number(match[1])) : m;
+        }, 0);
+        taskObj.id = `TSK-${String(maxNum + 1).padStart(3, "0")}`;
+      }
+      store.tasks.push(taskObj);
+    }
+    saveLocalStore();
+    populateDropdowns();
+    renderAll();
+    showToast("Task saved");
+    return;
+  }
   await fetch("/api/tasks", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -446,8 +487,15 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     const delBtn = e.target.closest("[data-del]");
     if (delBtn) {
-      await fetch(`/api/tasks?id=${encodeURIComponent(delBtn.dataset.del)}`, { method: "DELETE" });
-      await loadData();
+      if (staticMode) {
+        store.tasks = store.tasks.filter(t => t.id !== delBtn.dataset.del);
+        saveLocalStore();
+        populateDropdowns();
+        renderAll();
+      } else {
+        await fetch(`/api/tasks?id=${encodeURIComponent(delBtn.dataset.del)}`, { method: "DELETE" });
+        await loadData();
+      }
       showToast("Task deleted");
     }
   });
@@ -471,23 +519,62 @@ document.addEventListener("DOMContentLoaded", () => {
       department: document.getElementById("empDept").value,
       capacity: Number(document.getElementById("empCap").value) || 40
     };
-    await fetch("/api/employees", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(emp)
-    });
+    if (staticMode) {
+      const idx = store.employees.findIndex(x => x.name === emp.name);
+      if (idx >= 0) store.employees[idx] = emp;
+      else store.employees.push(emp);
+      saveLocalStore();
+      populateDropdowns();
+      renderAll();
+    } else {
+      await fetch("/api/employees", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(emp)
+      });
+      await loadData();
+    }
     e.target.reset();
-    await loadData();
     showToast("Team member saved");
   });
 
   document.getElementById("teamTable").addEventListener("click", async e => {
     const btn = e.target.closest("[data-del-emp]");
     if (!btn) return;
-    await fetch(`/api/employees?name=${encodeURIComponent(btn.dataset.delEmp)}`, { method: "DELETE" });
-    await loadData();
+    if (staticMode) {
+      store.employees = store.employees.filter(x => x.name !== btn.dataset.delEmp);
+      saveLocalStore();
+      populateDropdowns();
+      renderAll();
+    } else {
+      await fetch(`/api/employees?name=${encodeURIComponent(btn.dataset.delEmp)}`, { method: "DELETE" });
+      await loadData();
+    }
     showToast("Team member removed");
   });
+
+  const exportLink = document.querySelector('a[href="/api/export-csv"]');
+  if (exportLink) {
+    exportLink.addEventListener("click", e => {
+      if (!staticMode) return;
+      e.preventDefault();
+      const csvEsc = v => {
+        const s = String(v ?? "");
+        return (s.includes('"') || s.includes(",") || s.includes("\n")) ? `"${s.replace(/"/g, '""')}"` : s;
+      };
+      const lines = ["Task ID,Task Title,Category,Assigned To,Department,Priority,Status,Start Date,Due Date,Est. Hours,Actual Hours,% Complete,Notes"];
+      store.tasks.forEach(t => {
+        lines.push([t.id, t.title, t.category, t.assignedTo, getDept(t.assignedTo), t.priority, t.status, t.startDate, t.dueDate, t.estHours, t.actualHours, `${t.pctComplete}%`, t.notes].map(csvEsc).join(","));
+      });
+      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Employee_Task_Tracker.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+  }
 
   loadData();
 });

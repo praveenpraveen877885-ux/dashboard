@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Employee Task Tracker &amp; Dashboard</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand">
+        <span class="brand-icon">TP</span>
+        <div>
+          <h1>Employee Task Tracker</h1>
+          <p class="brand-sub">Workload &amp; Delivery Dashboard</p>
+        </div>
+      </div>
+      <nav class="nav-tabs" role="tablist">
+        <button class="nav-tab active" data-tab="dashboard" role="tab">Dashboard</button>
+        <button class="nav-tab" data-tab="tracker" role="tab">Task Tracker</button>
+        <button class="nav-tab" data-tab="team" role="tab">Team &amp; Settings</button>
+      </nav>
+    </div>
+    <div class="topbar-actions">
+      <a class="btn btn-secondary" href="/api/export-csv" download="Employee_Task_Tracker.csv">Export CSV</a>
+      <button class="btn btn-primary" id="btnNewTask">+ New Task</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- DASHBOARD TAB -->
+    <section id="tab-dashboard" class="tab-panel active">
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <div class="charts-grid">
+        <div class="card">
+          <div class="card-header">
+            <h2>Tasks by Status</h2>
+          </div>
+          <div class="chart-box" id="chartStatus"></div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h2>Tasks by Priority</h2>
+          </div>
+          <div class="chart-box" id="chartPriority"></div>
+        </div>
+        <div class="card card-wide">
+          <div class="card-header">
+            <h2>Workload by Employee (Assigned vs. Completed)</h2>
+          </div>
+          <div class="chart-box" id="chartWorkload"></div>
+        </div>
+      </div>
+
+      <div class="tables-grid">
+        <div class="card">
+          <div class="card-header">
+            <h2>Department Breakdown</h2>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="deptTable"></table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h2>Employee Workload &amp; Performance Matrix</h2>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="empMatrixTable"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TASK TRACKER TAB -->
+    <section id="tab-tracker" class="tab-panel">
+      <div class="card">
+        <div class="toolbar">
+          <input type="text" id="searchInput" class="input search-input" placeholder="Search tasks, IDs, projects, notes..." />
+          <select id="filterStatus" class="input"><option value="">All Statuses</option></select>
+          <select id="filterPriority" class="input"><option value="">All Priorities</option></select>
+          <select id="filterDept" class="input"><option value="">All Departments</option></select>
+          <select id="filterAssignee" class="input"><option value="">All Assignees</option></select>
+          <button class="btn btn-ghost" id="btnClearFilters">Reset</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="taskTable"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEAM & SETTINGS TAB -->
+    <section id="tab-team" class="tab-panel">
+      <div class="team-layout">
+        <div class="card">
+          <div class="card-header">
+            <h2>Team Directory</h2>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="teamTable"></table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h2>Add Team Member</h2>
+          </div>
+          <form id="employeeForm" class="form-stack">
+            <label>Full Name
+              <input type="text" id="empName" class="input" required placeholder="e.g. Jordan Lee" />
+            </label>
+            <label>Role / Title
+              <input type="text" id="empRole" class="input" required placeholder="e.g. Product Designer" />
+            </label>
+            <label>Department
+              <select id="empDept" class="input" required></select>
+            </label>
+            <label>Weekly Capacity (Hours)
+              <input type="number" id="empCap" class="input" value="40" min="1" max="80" required />
+            </label>
+            <button type="submit" class="btn btn-primary">Save Team Member</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- TASK MODAL -->
+  <div class="modal-backdrop" id="taskModal" hidden>
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">New Task</h2>
+        <button class="btn-icon" id="btnCloseModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="taskForm" class="modal-body">
+        <input type="hidden" id="taskId" />
+        <div class="form-grid">
+          <label class="span-2">Task Title *
+            <input type="text" id="taskTitle" class="input" required placeholder="Enter clear task title" />
+          </label>
+          <label>Project / Category
+            <input type="text" id="taskCategory" class="input" placeholder="e.g. Core Platform" />
+          </label>
+          <label>Assigned To *
+            <select id="taskAssignee" class="input" required></select>
+          </label>
+          <label>Priority *
+            <select id="taskPriority" class="input" required></select>
+          </label>
+          <label>Status *
+            <select id="taskStatus" class="input" required></select>
+          </label>
+          <label>Start Date
+            <input type="date" id="taskStart" class="input" />
+          </label>
+          <label>Due Date *
+            <input type="date" id="taskDue" class="input" required />
+          </label>
+          <label>Est. Hours
+            <input type="number" id="taskEst" class="input" step="0.5" min="0" value="8" />
+          </label>
+          <label>Actual Hours
+            <input type="number" id="taskActual" class="input" step="0.5" min="0" value="0" />
+          </label>
+          <label>% Complete
+            <input type="number" id="taskPct" class="input" min="0" max="100" value="0" />
+          </label>
+          <label class="span-2">Notes
+            <textarea id="taskNotes" class="input" rows="3" placeholder="Optional context or blockers..."></textarea>
+          </label>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" id="btnCancelModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="/app.js"></script>
+</body>
+</html>

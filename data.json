@@ -1,0 +1,39 @@
+{
+  "statuses": ["Not Started", "In Progress", "In Review", "Blocked", "Completed", "Cancelled"],
+  "priorities": ["Critical", "High", "Medium", "Low"],
+  "departments": ["Engineering", "Product", "Design", "Marketing", "Operations", "HR"],
+  "employees": [
+    { "name": "Alice Johnson", "role": "Senior Backend Engineer", "department": "Engineering", "capacity": 40 },
+    { "name": "Brian Chen", "role": "Frontend Tech Lead", "department": "Engineering", "capacity": 40 },
+    { "name": "Clara Martinez", "role": "Product Manager", "department": "Product", "capacity": 40 },
+    { "name": "David Kim", "role": "UX/UI Designer", "department": "Design", "capacity": 40 },
+    { "name": "Elena Patel", "role": "QA Automation Lead", "department": "Engineering", "capacity": 40 },
+    { "name": "Frank O'Connor", "role": "DevOps Engineer", "department": "Operations", "capacity": 40 },
+    { "name": "Grace Liu", "role": "Growth Marketing Lead", "department": "Marketing", "capacity": 40 },
+    { "name": "Hassan Al-Mansoor", "role": "Data Analyst", "department": "Product", "capacity": 40 },
+    { "name": "Isabel Rossi", "role": "People Operations Partner", "department": "HR", "capacity": 40 },
+    { "name": "James Wright", "role": "Operations Coordinator", "department": "Operations", "capacity": 40 }
+  ],
+  "tasks": [
+    { "id": "TSK-001", "title": "Migrate Auth Service to OAuth 2.1", "category": "Security Q4", "assignedTo": "Alice Johnson", "priority": "Critical", "status": "Completed", "startDate": "2026-12-01", "dueDate": "2026-12-15", "estHours": 24, "actualHours": 22.5, "pctComplete": 100, "notes": "Deployed to production with zero downtime." },
+    { "id": "TSK-002", "title": "Redesign Onboarding Checklist Flow", "category": "Growth UX", "assignedTo": "David Kim", "priority": "High", "status": "In Review", "startDate": "2026-12-05", "dueDate": "2026-12-23", "estHours": 16, "actualHours": 14, "pctComplete": 90, "notes": "Awaiting final stakeholder sign-off." },
+    { "id": "TSK-003", "title": "Build Real-Time Analytics Webhook", "category": "Core Platform", "assignedTo": "Alice Johnson", "priority": "High", "status": "In Progress", "startDate": "2026-12-10", "dueDate": "2026-12-28", "estHours": 20, "actualHours": 11.5, "pctComplete": 60, "notes": "Retry queue implementation underway." },
+    { "id": "TSK-004", "title": "Q1 Product Roadmap Prioritization", "category": "Planning 2027", "assignedTo": "Clara Martinez", "priority": "Critical", "status": "In Progress", "startDate": "2026-12-08", "dueDate": "2026-12-20", "estHours": 12, "actualHours": 10, "pctComplete": 75, "notes": "Pending final engineering capacity estimates." },
+    { "id": "TSK-005", "title": "Automated E2E Regression Suite", "category": "QA Modernization", "assignedTo": "Elena Patel", "priority": "High", "status": "Completed", "startDate": "2026-12-02", "dueDate": "2026-12-18", "estHours": 30, "actualHours": 28, "pctComplete": 100, "notes": "142 tests passing in CI pipeline." },
+    { "id": "TSK-006", "title": "Kubernetes Cluster Autoscaler Tuning", "category": "Infra Reliability", "assignedTo": "Frank O'Connor", "priority": "Medium", "status": "Blocked", "startDate": "2026-12-09", "dueDate": "2026-12-19", "estHours": 14, "actualHours": 6, "pctComplete": 40, "notes": "Blocked on cloud quota increase ticket." },
+    { "id": "TSK-007", "title": "Holiday Campaign Landing Page", "category": "Q4 Launch", "assignedTo": "Grace Liu", "priority": "High", "status": "Completed", "startDate": "2026-12-01", "dueDate": "2026-12-12", "estHours": 18, "actualHours": 19.5, "pctComplete": 100, "notes": "Conversion rate exceeded 4.2% target." },
+    { "id": "TSK-008", "title": "Customer Churn Cohort Analysis", "category": "BI Insights", "assignedTo": "Hassan Al-Mansoor", "priority": "Medium", "status": "In Review", "startDate": "2026-12-11", "dueDate": "2026-12-24", "estHours": 15, "actualHours": 13, "pctComplete": 85, "notes": "Draft deck shared with VP Product." },
+    { "id": "TSK-009", "title": "Annual Performance Review Cycle Setup", "category": "People Ops", "assignedTo": "Isabel Rossi", "priority": "High", "status": "In Progress", "startDate": "2026-12-12", "dueDate": "2026-12-30", "estHours": 22, "actualHours": 9, "pctComplete": 45, "notes": "Templates finalized; manager training next." },
+    { "id": "TSK-010", "title": "Vendor SOC2 Compliance Audit", "category": "Compliance", "assignedTo": "James Wright", "priority": "Critical", "status": "In Progress", "startDate": "2026-12-04", "dueDate": "2026-12-21", "estHours": 25, "actualHours": 21, "pctComplete": 80, "notes": "2 vendor questionnaires still outstanding." },
+    { "id": "TSK-011", "title": "React 19 Component Library Upgrade", "category": "Frontend Core", "assignedTo": "Brian Chen", "priority": "Medium", "status": "In Progress", "startDate": "2026-12-10", "dueDate": "2026-12-29", "estHours": 28, "actualHours": 15, "pctComplete": 55, "notes": "DatePicker & Modal components migrated." },
+    { "id": "TSK-012", "title": "Design System Dark Mode Tokens", "category": "Design Ops", "assignedTo": "David Kim", "priority": "Low", "status": "Not Started", "startDate": "2026-12-23", "dueDate": "2027-01-08", "estHours": 12, "actualHours": 0, "pctComplete": 0, "notes": "Scheduled after onboarding flow sign-off." },
+    { "id": "TSK-013", "title": "API Rate Limiting & Throttling", "category": "Core Platform", "assignedTo": "Brian Chen", "priority": "High", "status": "Completed", "startDate": "2026-12-03", "dueDate": "2026-12-16", "estHours": 16, "actualHours": 15, "pctComplete": 100, "notes": "Redis sliding window deployed." },
+    { "id": "TSK-014", "title": "SEO Technical Audit & Schema Markup", "category": "Growth", "assignedTo": "Grace Liu", "priority": "Medium", "status": "In Progress", "startDate": "2026-12-14", "dueDate": "2026-12-27", "estHours": 10, "actualHours": 4.5, "pctComplete": 50, "notes": "JSON-LD added to top 20 landing pages." },
+    { "id": "TSK-015", "title": "Load Testing for 10x Peak Traffic", "category": "QA Modernization", "assignedTo": "Elena Patel", "priority": "Critical", "status": "Not Started", "startDate": "2026-12-24", "dueDate": "2027-01-05", "estHours": 20, "actualHours": 0, "pctComplete": 0, "notes": "K6 scripts prepared; staging slot booked." },
+    { "id": "TSK-016", "title": "Disaster Recovery Failover Drill", "category": "Infra Reliability", "assignedTo": "Frank O'Connor", "priority": "High", "status": "Completed", "startDate": "2026-12-06", "dueDate": "2026-12-17", "estHours": 12, "actualHours": 11, "pctComplete": 100, "notes": "RTO achieved in 4m 12s." },
+    { "id": "TSK-017", "title": "New Hire Equipment Provisioning SOP", "category": "People Ops", "assignedTo": "Isabel Rossi", "priority": "Low", "status": "Completed", "startDate": "2026-12-01", "dueDate": "2026-12-10", "estHours": 8, "actualHours": 7.5, "pctComplete": 100, "notes": "Published in internal Notion wiki." },
+    { "id": "TSK-018", "title": "Executive KPI Dashboard Spec", "category": "BI Insights", "assignedTo": "Clara Martinez", "priority": "Medium", "status": "In Review", "startDate": "2026-12-13", "dueDate": "2026-12-23", "estHours": 10, "actualHours": 9, "pctComplete": 90, "notes": "Reviewing metric definitions with Finance." },
+    { "id": "TSK-019", "title": "Legacy Billing Export Deprecation", "category": "Core Platform", "assignedTo": "Hassan Al-Mansoor", "priority": "Low", "status": "Cancelled", "startDate": "2026-12-05", "dueDate": "2026-12-20", "estHours": 8, "actualHours": 2, "pctComplete": 25, "notes": "Superseded by new Stripe data pipeline." },
+    { "id": "TSK-020", "title": "Office Security Badge Access Audit", "category": "Compliance", "assignedTo": "James Wright", "priority": "Medium", "status": "Not Started", "startDate": "2026-12-26", "dueDate": "2027-01-04", "estHours": 6, "actualHours": 0, "pctComplete": 0, "notes": "Physical badge logs requested from facilities." }
+  ]
+}
